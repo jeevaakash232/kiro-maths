@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Learning Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Language Selection Screen -->
+        <div id="languageScreen" class="screen active">
+            <div class="card">
+                <h1>🎓 Math Learning Assistant</h1>
+                <p class="subtitle">Select Your Language / உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்</p>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="selectLanguage('english')">
+                        🇬🇧 English
+                    </button>
+                    <button class="btn btn-primary" onclick="selectLanguage('tamil')">
+                        🇮🇳 தமிழ்
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Type Selection Screen -->
+        <div id="inputTypeScreen" class="screen">
+            <div class="card">
+                <h2 id="inputTypeTitle">Choose Input Method</h2>
+                <p class="subtitle" id="inputTypeSubtitle">How would you like to ask your question?</p>
+                <div class="input-type-grid">
+                    <button class="input-card" onclick="selectInputType('text')">
+                        <span class="icon">📝</span>
+                        <span class="label" data-en="Type Text" data-ta="உரையை தட்டச்சு செய்க">Type Text</span>
+                    </button>
+                    <button class="input-card" onclick="selectInputType('photo')">
+                        <span class="icon">📷</span>
+                        <span class="label" data-en="Upload Photo" data-ta="புகைப்படம் பதிவேற்றவும்">Upload Photo</span>
+                    </button>
+                    <button class="input-card" onclick="selectInputType('voice')">
+                        <span class="icon">🎤</span>
+                        <span class="label" data-en="Voice Input" data-ta="குரல் உள்ளீடு">Voice Input</span>
+                    </button>
+                    <button class="input-card" onclick="selectInputType('youtube')">
+                        <span class="icon">📺</span>
+                        <span class="label" data-en="YouTube Video" data-ta="YouTube வீடியோ">YouTube Video</span>
+                    </button>
+                </div>
+                <button class="btn btn-secondary" onclick="goBack('languageScreen')">
+                    <span data-en="← Back" data-ta="← பின்செல்">← Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Text Input Screen -->
+        <div id="textInputScreen" class="screen">
+            <div class="card">
+                <h2 data-en="Type Your Math Question" data-ta="உங்கள் கணித கேள்வியை தட்டச்சு செய்க">Type Your Math Question</h2>
+                <textarea id="textInput" rows="6" placeholder="Enter your math question here..."></textarea>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="processTextInput()">
+                        <span data-en="Solve" data-ta="தீர்க்க">Solve</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="goBack('inputTypeScreen')">
+                        <span data-en="← Back" data-ta="← பின்செல்">← Back</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Photo Input Screen -->
+        <div id="photoInputScreen" class="screen">
+            <div class="card">
+                <h2 data-en="Upload Photo of Math Problem" data-ta="கணித சிக்கலின் புகைப்படத்தை பதிவேற்றவும்">Upload Photo</h2>
+                <div class="upload-area" id="uploadArea">
+                    <span class="icon">📷</span>
+                    <p data-en="Click to upload or drag and drop" data-ta="பதிவேற்ற கிளிக் செய்யவும்">Click to upload or drag and drop</p>
+                    <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+                </div>
+                <div id="photoPreview" class="photo-preview hidden">
+                    <img id="previewImage" src="" alt="Preview">
+                    <button class="btn btn-primary" onclick="processPhotoInput()">
+                        <span data-en="Extract & Solve" data-ta="பிரித்தெடுத்து தீர்க்க">Extract & Solve</span>
+                    </button>
+                </div>
+                <button class="btn btn-secondary" onclick="goBack('inputTypeScreen')">
+                    <span data-en="← Back" data-ta="← பின்செல்">← Back</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Voice Input Screen -->
+        <div id="voiceInputScreen" class="screen">
+            <div class="card">
+                <h2 data-en="Speak Your Math Question" data-ta="உங்கள் கணித கேள்வியை பேசுங்கள்">Speak Your Question</h2>
+                <div class="voice-container">
+                    <button id="voiceBtn" class="voice-btn" onclick="toggleVoiceRecording()">
+                        <span class="icon">🎤</span>
+                    </button>
+                    <p id="voiceStatus" data-en="Click microphone to start" data-ta="தொடங்க மைக்ரோஃபோனை கிளிக் செய்க">Click microphone to start</p>
+                    <div id="voiceTranscript" class="transcript hidden"></div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary hidden" id="voiceSolveBtn" onclick="processVoiceInput()">
+                        <span data-en="Solve" data-ta="தீர்க்க">Solve</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="goBack('inputTypeScreen')">
+                        <span data-en="← Back" data-ta="← பின்செல்">← Back</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- YouTube Input Screen -->
+        <div id="youtubeInputScreen" class="screen">
+            <div class="card">
+                <h2 data-en="Enter YouTube Video URL" data-ta="YouTube வீடியோ URL ஐ உள்ளிடவும்">YouTube Video URL</h2>
+                <input type="text" id="youtubeInput" placeholder="https://www.youtube.com/watch?v=...">
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="processYoutubeInput()">
+                        <span data-en="Extract Math Content" data-ta="கணித உள்ளடக்கத்தை பிரித்தெடுக்க">Extract Math Content</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="goBack('inputTypeScreen')">
+                        <span data-en="← Back" data-ta="← பின்செல்">← Back</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Screen -->
+        <div id="processingScreen" class="screen">
+            <div class="card">
+                <div class="loader"></div>
+                <h2 data-en="Processing..." data-ta="செயலாக்கம்...">Processing...</h2>
+                <p id="processingStatus" data-en="Analyzing your question..." data-ta="உங்கள் கேள்வியை பகுப்பாய்வு செய்கிறது...">Analyzing...</p>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="screen">
+            <div class="card">
+                <h2 data-en="Solution" data-ta="தீர்வு">Solution</h2>
+                
+                <div class="result-section">
+                    <h3 data-en="Question:" data-ta="கேள்வி:">Question:</h3>
+                    <div id="questionDisplay" class="question-box"></div>
+                </div>
+
+                <div class="result-section" id="conceptSection">
+                    <h3 data-en="Concept Explanation:" data-ta="கருத்து விளக்கம்:">Concept Explanation:</h3>
+                    <div id="conceptDisplay" class="concept-box"></div>
+                </div>
+
+                <div class="result-section">
+                    <h3 data-en="Step-by-Step Solution:" data-ta="படிப்படியான தீர்வு:">Step-by-Step Solution:</h3>
+                    <div id="solutionDisplay" class="solution-box"></div>
+                </div>
+
+                <div class="result-section">
+                    <h3 data-en="Final Answer:" data-ta="இறுதி பதில்:">Final Answer:</h3>
+                    <div id="answerDisplay" class="answer-box"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startNew()">
+                        <span data-en="Solve Another Problem" data-ta="மற்றொரு சிக்கலை தீர்க்க">Solve Another</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="goBack('inputTypeScreen')">
+                        <span data-en="← Back" data-ta="← பின்செல்">← Back</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

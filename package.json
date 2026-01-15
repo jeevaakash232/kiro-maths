@@ -1,0 +1,26 @@
+{
+  "name": "math-learning-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered Math Learning Assistant with multi-language support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "math",
+    "education",
+    "learning",
+    "ai",
+    "tamil",
+    "english"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^17.2.3",
+    "groq-sdk": "^0.37.0",
+    "openai": "^6.16.0"
+  }
+}
